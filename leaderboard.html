@@ -83,6 +83,16 @@ html{scroll-behavior:smooth}button,input{font:inherit}button{min-height:44px}
 .mobile-top-tag .top1-label{margin-left:0;padding:2px 4px;font-size:8px}
 @media(max-width:700px){.mobile-card:has(.mobile-top-tag){min-height:64px}}
 @media(prefers-reduced-motion:reduce){.top1-label{animation:none}}
+
+/* Weekly performance direction, rolling 7 days vs prior 7 days */
+.trend-cell{text-align:center;width:64px}
+.trend-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:50%;font-weight:900;font-size:18px;line-height:1;vertical-align:middle}
+.trend-icon.up{color:#13814b;background:#e3f6ec}
+.trend-icon.down{color:#c13b41;background:#fce9e9}
+.trend-icon.flat{color:#88837a;background:#f1f0ed}
+.trend-icon.unknown{color:#aaa49b;background:#f4f2ed}
+.mobile-person>.trend-icon{width:19px;height:19px;font-size:15px;margin-left:3px}
+@media(max-width:700px){.mobile-person>.trend-icon{margin-left:5px}}
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/KBSVNextGen-2026.png" alt="KBSV NextGen">NEXTGEN <span style="color:#cb890f">/ RISING STARS</span></a><a href="/" class="back">← Về trang chủ</a></div></header>
 <main class="wrap"><div class="hero"><div class="eyebrow">KBSV NEXTGEN 2026 · PERFORMANCE HUB</div><h1>THE <span>LEADERBOARD.</span></h1><p>Hành trình của mỗi ngôi sao được ghi nhận qua hành động. Theo dõi thứ hạng, điểm tích lũy và những dấu mốc tăng trưởng của bạn.</p><div class="status" id="status"><span class="dot"></span>Đang tải dữ liệu</div></div>
@@ -93,7 +103,7 @@ html{scroll-behavior:smooth}button,input{font:inherit}button{min-height:44px}
  <div class="category-results" id="category-results" role="tabpanel" aria-live="polite"><div class="category-empty">Đang tải thành tích…</div></div>
  
  </section>
-<section class="panel"><div class="section-title"><h2>🏆 Bảng xếp hạng tổng</h2><input id="search" aria-label="Tìm thành viên" placeholder="Tìm tên thành viên…"></div><div id="mobile-list" class="mobile-list" aria-label="Danh sách xếp hạng học viên"></div><div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Thành viên</th><th>Điểm</th><th>Livestream</th><th>Views live</th><th>Clip</th><th>Views clip</th><th>Follower mới</th><th>TK mở mới</th></tr></thead><tbody id="tbody"><tr><td colspan="9" class="skeleton">Đang kết nối dữ liệu Google Sheets…</td></tr></tbody></table></div><div id="detail" class="detail" aria-live="polite"></div></section>
+<section class="panel"><div class="section-title"><h2>🏆 Bảng xếp hạng tổng</h2><input id="search" aria-label="Tìm thành viên" placeholder="Tìm tên thành viên…"></div><div id="mobile-list" class="mobile-list" aria-label="Danh sách xếp hạng học viên"></div><div class="tablewrap"><table><thead><tr><th>Hạng</th><th>Thành viên</th><th title="Xu hướng điểm 7 ngày gần nhất so với 7 ngày trước đó">Xu hướng</th><th>Điểm</th><th>Livestream</th><th>Views live</th><th>Clip</th><th>Views clip</th><th>Follower mới</th><th>TK mở mới</th></tr></thead><tbody id="tbody"><tr><td colspan="10" class="skeleton">Đang kết nối dữ liệu Google Sheets…</td></tr></tbody></table></div><div id="detail" class="detail" aria-live="polite"></div></section>
 </main><div id="sheet-backdrop" class="sheet-backdrop"></div><aside id="member-sheet" class="member-sheet" role="dialog" aria-modal="true" aria-label="Thành tích học viên" tabindex="-1"></aside><footer class="wrap">KBSV NEXTGEN 2026 · Powered by FinPeace</footer>
 <script>
 
@@ -128,6 +138,29 @@ function metricCell(p,key,maxima){
  return '<td class="'+(leader?'metric-leader':'')+'"><span class="metric-number">'+(v==null?'—':fmt(v))+'</span>'+(leader?topBadge(visibleMetrics.find(x=>x.key===key)?.short||key):'')+'</td>';
 }
 
+
+let trendAnchor=null;
+function trendFor(p){
+ const h=Array.isArray(p.history)?p.history:[];
+ if(!trendAnchor||!h.length)return null;
+ const anchor=Date.parse(trendAnchor+'T00:00:00Z');
+ if(!Number.isFinite(anchor))return null;
+ const start=anchor-13*86400000,cut=anchor-6*86400000;
+ // For new participants, do not claim a decline without a prior comparison window.
+ const valid=h.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x.date))&&Number.isFinite(Number(x.points)));
+ if(!valid.length||valid.some(x=>Date.parse(x.date+'T00:00:00Z')>anchor)){}
+ const inPrevious=valid.some(x=>{const t=Date.parse(x.date+'T00:00:00Z');return t>=start&&t<cut;});
+ if(!inPrevious)return null;
+ let recent=0,prior=0;
+ valid.forEach(x=>{const t=Date.parse(x.date+'T00:00:00Z'),v=Number(x.points)||0;if(t>=cut&&t<=anchor)recent+=v;else if(t>=start&&t<cut)prior+=v;});
+ return recent>prior?'up':recent<prior?'down':'flat';
+}
+function trendMark(p){
+ const v=trendFor(p);
+ const description=v==='up'?'Điểm 7 ngày gần nhất tăng so với 7 ngày trước':v==='down'?'Điểm 7 ngày gần nhất giảm so với 7 ngày trước':v==='flat'?'Điểm 7 ngày gần nhất không đổi':'Chưa đủ dữ liệu so sánh';
+ return '<span class="trend-icon '+(v||'unknown')+'" title="'+description+'" aria-label="'+description+'">'+(v==='up'?'↑':v==='down'?'↓':v==='flat'?'→':'—')+'</span>';
+}
+
 function mobileRender(){
  const q=document.getElementById('search').value.trim().toLocaleLowerCase('vi');
  const list=people.filter(p=>p.name.toLocaleLowerCase('vi').includes(q)),maxima=topValues();
@@ -138,7 +171,7 @@ function mobileRender(){
   return '<button class="mobile-card" type="button" data-member="'+safe(p.name)+'" aria-label="Xem chi tiết thành tích '+safe(p.name)+'">'+
    '<span class="mobile-rank '+(p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'')+'">'+
    (p.rank===1?'🥇':p.rank===2?'🥈':p.rank===3?'🥉':'#'+p.rank)+'</span>'+
-   '<span class="mobile-person"><strong>'+safe(p.name)+'</strong>'+
+   '<span class="mobile-person"><strong>'+safe(p.name)+'</strong> '+trendMark(p)+
    (compact.length?'<small class="mobile-top-tag" title="'+safe('Dẫn đầu: '+winsText)+'">'+topBadge(compact[0].short)+' <span>'+safe(compact[0].short)+(wins.filter(m=>m.key!=='points').length>1?' +'+(wins.filter(m=>m.key!=='points').length-1):'')+'</span></small>':'')+
    '</span>'+
    '<span class="mobile-score"><strong>'+fmt(p.points)+'</strong><small>điểm</small></span>'+
@@ -213,7 +246,7 @@ function render(){
  const maxima=topValues();
  document.getElementById('tbody').innerHTML=rows.map(p=>'<tr data-name="'+safe(p.name)+'">'+
   '<td class="rank">'+(p.rank===1?'🥇 ':p.rank===2?'🥈 ':p.rank===3?'🥉 ':'')+'#'+p.rank+'</td>'+
-  '<td class="name">'+safe(p.name)+'</td>'+
+  '<td class="name">'+safe(p.name)+'</td>'+ '<td class="trend-cell">'+trendMark(p)+'</td>'+
   metricCell(p,'points',maxima)+
   metricCell(p,'live',maxima)+
   metricCell(p,'liveViews',maxima)+
@@ -221,7 +254,7 @@ function render(){
   metricCell(p,'clipViews',maxima)+
   metricCell(p,'followers',maxima)+
   metricCell(p,'accountsOpened',maxima)+
-  '</tr>').join('')||'<tr><td colspan="9" class="skeleton">Không có thành viên phù hợp</td></tr>';
+  '</tr>').join('')||'<tr><td colspan="10" class="skeleton">Không có thành viên phù hợp</td></tr>';
 }
 function show(p){const h=p.history||[],mx=Math.max(1,...h.map(x=>x.points));const d=document.getElementById('detail');d.classList.add('open');d.innerHTML='<div class="section-title"><h2>'+safe(p.name)+' · Hạng #'+p.rank+'</h2><button id="close">Đóng</button></div><div class="detailgrid">'+[['Tổng điểm',p.points],['Livestream',p.live],['Clip TikTok',p.clips],['Follow mới',p.followers],['TK mở mới',p.accountsOpened == null ? '—' : p.accountsOpened]].map(([a,b])=>'<div><small>'+a+'</small><strong>'+fmt(b)+'</strong></div>').join('')+'</div><h3>Điểm theo ngày</h3><div class="hist">'+h.map(x=>'<div class="bar" title="'+safe(x.date)+': '+fmt(x.points)+' điểm" style="height:'+Math.max(4,Math.round(x.points/mx*85))+'px"></div>').join('')+'</div>'+(p.link?'<p><a target="_blank" rel="noopener noreferrer" href="'+safe(p.link)+'">Xem kênh chính thức ↗</a></p>':'');d.querySelector('#close').onclick=()=>d.classList.remove('open');d.scrollIntoView({behavior:'smooth',block:'nearest'});}
 document.getElementById('tbody').addEventListener('click',e=>{const tr=e.target.closest('tr[data-name]');if(tr){let p=people.find(x=>x.name===tr.dataset.name);if(p)show(p)}});
@@ -236,11 +269,12 @@ const firstDay='2026-09-28';
 const syncParts=Number.isNaN(syncDate.getTime())?[]:new Intl.DateTimeFormat('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Asia/Ho_Chi_Minh'}).formatToParts(syncDate);
 const part=t=>syncParts.find(x=>x.type===t)?.value;
 const endDay=syncParts.length?part('year')+'-'+part('month')+'-'+part('day'):null;
+trendAnchor=endDay;
 const asUTC=d=>Date.parse(d+'T00:00:00Z');
 const days=endDay?Math.max(0,Math.floor((asUTC(endDay)-asUTC(firstDay))/86400000)+1):0;
 const displayDay=d=>d?d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4):'—';
 document.getElementById('duration').textContent=days>0?fmt(days)+' ngày':'—';
 document.getElementById('tracking-range').textContent=endDay?'28/09/2026 – '+displayDay(endDay):'Từ 28/09/2026';
-document.getElementById('status').innerHTML='<span class="dot"></span> Đã kết nối · Tự làm mới mỗi 60 giây';render();}catch(e){document.getElementById('status').textContent='Chưa kết nối nguồn dữ liệu ('+String(e.message||'UNKNOWN')+')';if(!people.length){mobileList.innerHTML='<p class="skeleton error">Không thể tải dữ liệu. Vui lòng thử lại.</p>';document.getElementById('tbody').innerHTML='<tr><td colspan="9" class="skeleton error">Không thể tải điểm trực tiếp. Kiểm tra URL Apps Script và quyền triển khai Web app (Anyone).</td></tr>';}}}
+document.getElementById('status').innerHTML='<span class="dot"></span> Đã kết nối · Tự làm mới mỗi 60 giây';render();}catch(e){document.getElementById('status').textContent='Chưa kết nối nguồn dữ liệu ('+String(e.message||'UNKNOWN')+')';if(!people.length){mobileList.innerHTML='<p class="skeleton error">Không thể tải dữ liệu. Vui lòng thử lại.</p>';document.getElementById('tbody').innerHTML='<tr><td colspan="10" class="skeleton error">Không thể tải điểm trực tiếp. Kiểm tra URL Apps Script và quyền triển khai Web app (Anyone).</td></tr>';}}}
 refresh();setInterval(refresh,60000);
 </script></body></html>
