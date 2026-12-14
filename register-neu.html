@@ -75,6 +75,18 @@ aside.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
 .success h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;margin:8px 0}
 .success p{color:var(--muted);margin:0 auto 18px;max-width:460px}
 .success .btn-open{max-width:360px;margin:0 auto}
+.gift{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:24px 28px;margin-bottom:28px}
+.gift .tagy{display:inline-block;background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:2px;padding:5px 12px;border-radius:999px}
+.gift h2{margin:12px 0 8px;font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;line-height:1.15;letter-spacing:-.5px}
+.gift ul{margin:0 0 4px;padding-left:18px;font-size:15px;color:#2A3340}
+.gift ul li{margin-bottom:4px}
+.steps{background:var(--navy);color:var(--white);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.steps .st{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;color:#D9DEE5}
+.steps .st b{color:var(--white)}
+.steps .n2{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yellow);color:var(--navy);font-weight:800;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.steps .btn-open{margin-top:4px}
+.steps a.fill{color:var(--yellow);font-weight:700;font-size:14px;text-align:center}
+@media (max-width:860px){.gift{grid-template-columns:1fr;padding:20px}}
 footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color:var(--muted)}
 @media (max-width:860px){.layout{grid-template-columns:1fr}aside.side{position:static}.hero{grid-template-columns:1fr}.hero img{display:none}}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.card{padding:20px}}
@@ -97,6 +109,28 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <img src="/assets/mascot/investor-ok.png" alt="">
 </section>
 
+<section class="gift" aria-labelledby="giftTitle">
+<div>
+<span class="tagy">QUÀ TẶNG CHO SINH VIÊN</span>
+<h2 id="giftTitle">Báo cáo “Nghề tư vấn – môi giới chứng khoán: Thị trường &amp; triển vọng nghề nghiệp 2027”</h2>
+<p style="margin:0 0 10px;color:var(--muted);font-size:15px">Báo cáo 12 trang do KBSV – Sở Giao dịch 3 biên soạn riêng cho sinh viên La Trobe – NEU, tổng hợp từ WEF Future of Jobs 2027 và các báo cáo chiến lược 2027:</p>
+<ul>
+<li>Việc làm 2027–2032: vì sao tư vấn tài chính và môi giới chứng khoán đang tăng</li>
+<li>Thị trường Việt Nam: dư địa lớn, nâng hạng FTSE và 5 động lực năm 2027</li>
+<li>Bạn hợp với vị trí nào, 4 năng lực cần chuẩn bị, lộ trình và kế hoạch 30 ngày</li>
+<li>Giới thiệu KBSV và các cơ hội nghề nghiệp cho sinh viên</li>
+</ul>
+</div>
+<div class="steps">
+<p style="margin:0;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green)">3 BƯỚC NHẬN BÁO CÁO</p>
+<div class="st"><span class="n2">1</span><span><b>Mở tài khoản KB Buddy</b> với mã giới thiệu 0011000981 (miễn phí, vài phút)</span></div>
+<div class="st"><span class="n2">2</span><span><b>Điền form bên dưới</b>, kèm số tài khoản chứng khoán vừa mở</span></div>
+<div class="st"><span class="n2">3</span><span>Chuyên viên <b>Hà Đắc Vinh</b> xác nhận số tài khoản và <b>gửi báo cáo</b> qua email cho bạn</span></div>
+<a class="btn-open" id="openAccount3" href="https://qrbr.kbsec.com.vn/?custId=0011000981&amp;sign=ec8b5fda-63f9-4760-b76d-9078a2136b85" target="_blank" rel="noopener">Mở tài khoản để nhận báo cáo →</a>
+<a class="fill" href="#regForm">Đã có tài khoản? Điền form ngay ↓</a>
+</div>
+</section>
+
 <main class="layout">
 <div class="card">
 <form id="regForm" novalidate>
@@ -111,6 +145,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <div><label class="f" for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required placeholder="email@example.com"></div>
 <div><label class="f" for="zalo">Số Zalo</label><input type="tel" id="zalo" name="zalo" inputmode="tel" placeholder="Bỏ trống nếu trùng số điện thoại"></div>
 <div><label class="f" for="city">Tỉnh/thành đang sống</label><input type="text" id="city" name="city" placeholder="Hà Nội"></div>
+<div class="full"><label class="f" for="accountNo">Số tài khoản chứng khoán KBSV <span style="font-weight:500;color:var(--muted)">(để nhận báo cáo)</span></label><input type="text" id="accountNo" name="accountNo" inputmode="text" autocomplete="off" placeholder="Số tài khoản KB Buddy bạn vừa mở"><p class="hint">Mở tài khoản với mã giới thiệu 0011000981 rồi điền số tài khoản tại đây. Anh Hà Đắc Vinh sẽ xác nhận và gửi báo cáo qua email. Chưa có tài khoản? Cứ bỏ trống, bạn gửi bổ sung sau qua anh Vinh: 0399 189 289.</p></div>
 </div>
 </fieldset>
 
@@ -177,19 +212,20 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <div class="success" id="successBox" role="status" aria-live="polite">
 <img src="/assets/mascot/investor-ok.png" alt="">
 <h2>Đăng ký thành công!</h2>
-<p>Cảm ơn <strong id="successName">bạn</strong>. Hẹn gặp bạn sáng 16/12 tại Tầng 17, Capital Place. Trong lúc chờ, mở tài khoản KB Buddy để trải nghiệm đặt lệnh với tài khoản giả lập nhé.</p>
+<p>Cảm ơn <strong id="successName">bạn</strong>. Hẹn gặp bạn sáng 16/12 tại Tầng 17, Capital Place.</p>
+<p id="successReport"></p>
 <a class="btn-open" id="openAccount2" href="https://qrbr.kbsec.com.vn/?custId=0011000981&amp;sign=ec8b5fda-63f9-4760-b76d-9078a2136b85" target="_blank" rel="noopener">Mở tài khoản KB Buddy →</a>
 </div>
 </div>
 
 <aside class="side">
 <div class="cta">
-<p class="eyebrow">Mở tài khoản · Trải nghiệm</p>
-<h2>Thử KB Buddy ngay trên điện thoại</h2>
-<p>Miễn phí, vài phút. Cần CCCD gắn chip và điện thoại có NFC.</p>
+<p class="eyebrow">Mở tài khoản · Nhận báo cáo</p>
+<h2>Mở KB Buddy, nhận báo cáo nghề 2027</h2>
+<p>Miễn phí, vài phút. Cần CCCD gắn chip và điện thoại có NFC. Mở xong, điền số tài khoản vào form để nhận báo cáo.</p>
 <div class="qr"><img src="/assets/images/qr-kbbuddy-ha-dac-vinh.png" alt="Mã QR mở tài khoản KB Buddy, mã giới thiệu 0011000981"></div>
 <a class="btn-open" id="openAccount" href="https://qrbr.kbsec.com.vn/?custId=0011000981&amp;sign=ec8b5fda-63f9-4760-b76d-9078a2136b85" target="_blank" rel="noopener">Mở tài khoản KB Buddy →</a>
-<p class="code">Hà Đắc Vinh · Mã giới thiệu 0011000981</p>
+<p class="code">Hà Đắc Vinh · Mã giới thiệu 0011000981<br>Zalo/ĐT: 0399 189 289</p>
 <p class="small">Đầu tư có rủi ro. Không bảo đảm lợi nhuận. Việc mở tài khoản là tự nguyện, không bắt buộc để tham gia sự kiện.</p>
 </div>
 <div class="info">
@@ -245,7 +281,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
       phone:val('phone'),email:val('email'),zalo:val('zalo')||val('phone'),city:val('city'),
       university:val('university'),program:val('program'),studentId:val('studentId'),major:val('major'),
       year:radio('year'),gradYear:val('gradYear'),english:val('english'),
-      attend:radio('attend'),interests:checks('interests'),experience:val('experience'),account:val('account'),
+      attend:radio('attend'),interests:checks('interests'),experience:val('experience'),account:val('account'),accountNo:val('accountNo'),
       social:val('social'),followers:val('followers'),heardFrom:val('heardFrom'),tshirt:val('tshirt'),
       question:val('question'),note:val('note'),
       consent:'Đồng ý',photoConsent:document.getElementById('photoConsent').checked?'Đồng ý':'Không',
@@ -257,7 +293,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
     d.motivation='[ĐK Kiến tập NEU 16/12] '+[
       'Ngày sinh: '+d.dob,'Giới tính: '+d.gender,'Zalo: '+d.zalo,'Tỉnh/TP: '+d.city,
       'CT/Lớp: '+d.program,'MSSV: '+d.studentId,'Ngành: '+d.major,'TN dự kiến: '+d.gradYear,'TA: '+d.english,
-      'Tham dự: '+d.attend,'Quan tâm: '+d.interests,'KN đầu tư: '+d.experience,'TK CK: '+d.account,
+      'Tham dự: '+d.attend,'Quan tâm: '+d.interests,'KN đầu tư: '+d.experience,'TK CK: '+d.account,'Số TK KBSV: '+d.accountNo,
       'Followers: '+d.followers,'Biết qua: '+d.heardFrom,'Áo: '+d.tshirt,'Ảnh: '+d.photoConsent,
       'Câu hỏi: '+d.question,'Ghi chú: '+d.note
     ].join(' | ');
@@ -268,6 +304,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
       .then(done).catch(function(e){console.log('Lỗi gửi:',e);done()});
     function done(){
       document.getElementById('successName').textContent=d.fullName;
+      document.getElementById('successReport').textContent=d.accountNo?('Anh Hà Đắc Vinh sẽ xác nhận số tài khoản '+d.accountNo+' và gửi báo cáo “Nghề tư vấn – môi giới chứng khoán 2027” tới '+d.email+'.'):'Để nhận báo cáo “Nghề tư vấn – môi giới chứng khoán 2027”: mở tài khoản KB Buddy với mã 0011000981, rồi gửi số tài khoản cho anh Hà Đắc Vinh qua Zalo 0399 189 289.';
       form.style.display='none';
       var s=document.getElementById('successBox');s.style.display='block';s.scrollIntoView({behavior:'smooth',block:'center'});
     }
