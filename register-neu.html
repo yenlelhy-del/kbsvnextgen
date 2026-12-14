@@ -122,11 +122,19 @@ aside.side{position:sticky;top:20px;display:flex;flex-direction:column;gap:16px}
 .gift-link{display:inline-block;margin-top:12px;max-width:640px;font-family:'Space Grotesk',Arial,sans-serif;font-size:clamp(17px,2.4vw,22px);font-weight:700;line-height:1.35;color:var(--navy);text-decoration:none}
 .gift-link span{background:linear-gradient(transparent 58%,rgba(255,194,14,.75) 58%)}
 .gift-link:hover span{background:var(--yellow)}
-@media (prefers-reduced-motion:reduce){.gift,.gift .tagy,.stage,.steps .btn-open{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.teaser,.teaser::after,.teaser .tg,.teaser .arw i,.gift,.gift .tagy,.stage,.steps .btn-open{animation:none!important}}
 .teaser{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 24px;padding:12px 16px;border-radius:14px;background:var(--navy);color:var(--white);text-decoration:none;font-size:15px;font-weight:600}
 .teaser .tg{background:var(--yellow);color:var(--navy);font-size:12px;font-weight:800;letter-spacing:2px;padding:4px 10px;border-radius:999px}
 .teaser .arw{margin-left:auto;color:var(--yellow);font-weight:800}
 .teaser:hover .arw{text-decoration:underline}
+.teaser{position:relative;overflow:hidden;box-shadow:0 0 0 0 rgba(255,194,14,.55);animation:tpulse 2.4s ease-in-out infinite;transition:transform .2s}
+.teaser:hover{transform:translateY(-2px)}
+.teaser::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);animation:sweep 3.2s ease-in-out infinite;pointer-events:none}
+.teaser .tg{animation:shine 2.8s linear infinite;background:linear-gradient(100deg,var(--yellow) 35%,#FFF1B8 50%,var(--yellow) 65%);background-size:250% 100%}
+.teaser .arw i{display:inline-block;font-style:normal;animation:bounce 1.4s ease-in-out infinite}
+@keyframes tpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,194,14,.55)}60%{box-shadow:0 0 0 10px rgba(255,194,14,0)}}
+@keyframes sweep{0%{left:-40%}60%,100%{left:120%}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .gift{position:relative;margin:8px 0 48px;border:3px solid var(--yellow)!important;box-shadow:0 0 0 6px rgba(255,194,14,.18),0 20px 50px rgba(17,26,36,.12);animation:glow 2.6s ease-in-out infinite;scroll-margin-top:20px}
 .ribbon{position:absolute;top:-16px;right:28px;background:var(--navy);color:var(--yellow);font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:2px;padding:8px 16px;border-radius:10px;box-shadow:4px 4px 0 var(--yellow);transform:rotate(3deg)}
 .gift .tagy{background:linear-gradient(100deg,var(--yellow) 35%,#FFE58A 50%,var(--yellow) 65%);background-size:250% 100%;animation:shine 2.8s linear infinite}
@@ -161,6 +169,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <img src="/assets/mascot/investor-ok.png" alt="">
 </section>
 
+<a class="teaser" href="#qua-tang"><span class="tg">QUÀ TẶNG</span><span class="tx">Báo cáo “Nghề tư vấn – môi giới chứng khoán 2027” (12 trang) cho sinh viên mở tài khoản</span><span class="arw">Xem ngay <i>↓</i></span></a>
 
 <main class="layout">
 <div class="card">
