@@ -190,8 +190,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <div><label class="f" for="gender">Giới tính</label><select id="gender" name="gender"><option value="">Chọn</option><option>Nam</option><option>Nữ</option><option>Khác</option><option>Không muốn nêu</option></select></div>
 <div><label class="f" for="phone">Số điện thoại <span class="req">*</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" required placeholder="0912 345 678"></div>
 <div><label class="f" for="email">Email <span class="req">*</span></label><input type="email" id="email" name="email" autocomplete="email" required placeholder="email@example.com"></div>
-<div><label class="f" for="zalo">Số Zalo</label><input type="tel" id="zalo" name="zalo" inputmode="tel" placeholder="Bỏ trống nếu trùng số điện thoại"></div>
-<div><label class="f" for="city">Tỉnh/thành đang sống</label><input type="text" id="city" name="city" placeholder="Hà Nội"></div>
+<div class="full"><label class="f" for="zalo">Số Zalo</label><input type="tel" id="zalo" name="zalo" inputmode="tel" placeholder="Bỏ trống nếu trùng số điện thoại"></div>
 <div class="full"><label class="f" for="accountNo">Số tài khoản chứng khoán KBSV <span style="font-weight:500;color:var(--muted)">(để nhận báo cáo)</span></label><input type="text" id="accountNo" name="accountNo" inputmode="text" autocomplete="off" placeholder="Số tài khoản KB Buddy bạn vừa mở"><p class="hint">Mở tài khoản với mã giới thiệu 0011000981 rồi điền số tài khoản tại đây. Anh Hà Đắc Vinh sẽ xác nhận và gửi báo cáo qua email. Chưa có tài khoản? Cứ bỏ trống, bạn gửi bổ sung sau qua anh Vinh: 0399 189 289.</p></div>
 </div>
 </fieldset>
@@ -211,8 +210,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 <label class="opt"><input type="radio" name="year" value="4"><span>Năm 4</span></label>
 <label class="opt"><input type="radio" name="year" value="graduated"><span>Đã tốt nghiệp</span></label>
 </div></div>
-<div><label class="f" for="gradYear">Năm dự kiến tốt nghiệp</label><select id="gradYear" name="gradYear"><option value="">Chọn</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
-<div><label class="f" for="english">Trình độ tiếng Anh</label><input type="text" id="english" name="english" placeholder="VD: IELTS 6.5"></div>
 </div>
 </fieldset>
 
@@ -236,8 +233,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
 </div></div>
 <div><label class="f" for="experience">Kinh nghiệm đầu tư chứng khoán</label><select id="experience" name="experience"><option value="">Chọn</option><option>Chưa từng đầu tư</option><option>Đã tìm hiểu, chưa giao dịch</option><option>Đã giao dịch dưới 1 năm</option><option>Đã giao dịch từ 1 năm</option></select></div>
 <div><label class="f" for="account">Bạn đã có tài khoản chứng khoán?</label><select id="account" name="account"><option value="">Chọn</option><option>Chưa có</option><option>Có, tại KBSV</option><option>Có, tại công ty khác</option></select></div>
-<div><label class="f" for="social">Link mạng xã hội (TikTok, Facebook, LinkedIn)</label><input type="url" id="social" name="social" placeholder="https://"></div>
-<div><label class="f" for="followers">Số người theo dõi (ước tính)</label><select id="followers" name="followers"><option value="">Chọn</option><option>Dưới 500</option><option>500 – 1.000</option><option>1.000 – 5.000</option><option>Trên 5.000</option></select></div>
 <div><label class="f" for="heardFrom">Bạn biết sự kiện qua</label><select id="heardFrom" name="heardFrom"><option value="">Chọn</option><option>Nhà trường / giảng viên</option><option>Bạn bè</option><option>Fanpage / mạng xã hội</option><option>Câu lạc bộ</option><option>Khác</option></select></div>
 <div><label class="f" for="tshirt">Cỡ áo (nếu có quà)</label><select id="tshirt" name="tshirt"><option value="">Chọn</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
 <div class="full"><label class="f" for="question">Câu hỏi bạn muốn gửi tới KBSV / Giám đốc HO3</label><textarea id="question" name="question" placeholder="VD: Sinh viên năm 3 nên chuẩn bị gì để ứng tuyển NextGen?"></textarea></div>
@@ -378,11 +373,11 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
       source:'register-neu',
       event:'Kiến tập KBSV 16/12/2026 – La Trobe NEU',
       fullName:val('fullName'),dob:val('dob'),gender:val('gender'),
-      phone:val('phone'),email:val('email'),zalo:val('zalo')||val('phone'),city:val('city'),
+      phone:val('phone'),email:val('email'),zalo:val('zalo')||val('phone'),
       university:val('university'),program:val('program'),studentId:val('studentId'),major:val('major'),
-      year:radio('year'),gradYear:val('gradYear'),english:val('english'),
+      year:radio('year'),
       attend:radio('attend'),interests:checks('interests'),experience:val('experience'),account:val('account'),accountNo:val('accountNo'),
-      social:val('social'),followers:val('followers'),heardFrom:val('heardFrom'),tshirt:val('tshirt'),
+      heardFrom:val('heardFrom'),tshirt:val('tshirt'),
       question:val('question'),note:val('note'),
       consent:'Đồng ý',photoConsent:document.getElementById('photoConsent').checked?'Đồng ý':'Không',
       referralCode:'0011000981',
@@ -391,10 +386,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 36px;font-size:13px;color
     };
     // Gói thông tin mở rộng vào cột "Lý do tham gia" để Sheet leads hiện tại không bỏ sót dữ liệu
     d.motivation='[ĐK Kiến tập NEU 16/12] '+[
-      'Ngày sinh: '+d.dob,'Giới tính: '+d.gender,'Zalo: '+d.zalo,'Tỉnh/TP: '+d.city,
-      'CT/Lớp: '+d.program,'MSSV: '+d.studentId,'Ngành: '+d.major,'TN dự kiến: '+d.gradYear,'TA: '+d.english,
+      'Ngày sinh: '+d.dob,'Giới tính: '+d.gender,'Zalo: '+d.zalo,
+      'CT/Lớp: '+d.program,'MSSV: '+d.studentId,'Ngành: '+d.major,
       'Tham dự: '+d.attend,'Quan tâm: '+d.interests,'KN đầu tư: '+d.experience,'TK CK: '+d.account,'Số TK KBSV: '+d.accountNo,
-      'Followers: '+d.followers,'Biết qua: '+d.heardFrom,'Áo: '+d.tshirt,'Ảnh: '+d.photoConsent,
+      'Biết qua: '+d.heardFrom,'Áo: '+d.tshirt,'Ảnh: '+d.photoConsent,
       'Câu hỏi: '+d.question,'Ghi chú: '+d.note
     ].join(' | ');
 
